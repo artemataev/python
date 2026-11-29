@@ -1,4 +1,3 @@
-"""Завдання 4. Звіт за журналом оцінок grades.csv."""
 
 import sys
 from collections import defaultdict
@@ -10,7 +9,7 @@ OUTPUT_FILE = BASE_DIR / "report.txt"
 
 
 def read_records(path: Path) -> list[tuple[str, str, float]]:
-    """Читає записи «name;subject;grade» з файлу UTF-8."""
+    
     records: list[tuple[str, str, float]] = []
 
     for line_number, raw_line in enumerate(
@@ -44,7 +43,7 @@ def read_records(path: Path) -> list[tuple[str, str, float]]:
 def build_statistics(
     records: list[tuple[str, str, float]],
 ) -> list[dict[str, str | int | float]]:
-    """Групує оцінки за учнями та обчислює кількість і середній бал."""
+
     grades_by_student: dict[str, list[float]] = defaultdict(list)
 
     for name, _subject, grade in records:
@@ -59,13 +58,12 @@ def build_statistics(
         for name, grades in grades_by_student.items()
     ]
 
-    # За спаданням середнього балу; за рівних балів — за іменем.
     statistics.sort(key=lambda item: (-float(item["average"]), str(item["name"]).casefold()))
     return statistics
 
 
 def find_best(statistics: list[dict[str, str | int | float]]) -> tuple[list[str], float] | None:
-    """Повертає всіх учнів з найвищим середнім балом."""
+ 
     if not statistics:
         return None
 
@@ -79,7 +77,7 @@ def find_best(statistics: list[dict[str, str | int | float]]) -> tuple[list[str]
 
 
 def build_report(statistics: list[dict[str, str | int | float]]) -> str:
-    """Формує текст повного звіту."""
+
     if not statistics:
         return "Немає даних для звіту.\nНайкращий результат: немає даних\n"
 
