@@ -1,4 +1,4 @@
-"""Завдання 4. Надійна обробка файлу студентів."""
+
 
 import sys
 from pathlib import Path
@@ -11,7 +11,7 @@ MAX_GRADE = 100
 
 
 def parse_student_line(line: str) -> tuple[str, int]:
-    """Перевіряє один рядок і повертає пару (ім'я, бал)."""
+   
     if ";" not in line:
         raise ValueError("немає роздільника «;»")
 
@@ -37,7 +37,7 @@ def parse_student_line(line: str) -> tuple[str, int]:
 
 
 def read_students(path: Path) -> tuple[list[tuple[str, int]], int]:
-    """Читає файл, пропускає неправильні рядки та повертає статистику."""
+   
     valid_students: list[tuple[str, int]] = []
     skipped_count = 0
 
