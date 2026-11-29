@@ -1,4 +1,4 @@
-"""Завдання 1. Безпечний калькулятор."""
+
 
 import operator
 import sys
@@ -12,7 +12,7 @@ OPERATIONS = {
 
 
 def read_number(label: str) -> float:
-    """Читає число та перетворює помилку на зрозуміле повідомлення."""
+   
     raw_value = input(f"{label}: ").strip().replace(",", ".")
     try:
         return float(raw_value)
@@ -21,7 +21,7 @@ def read_number(label: str) -> float:
 
 
 def calculate(a: float, b: float, operation: str) -> float:
-    """Виконує операцію або викликає зрозумілу помилку."""
+    
     if operation not in OPERATIONS:
         raise ValueError("Помилка: невідома операція. Доступні: +, -, *, /.")
     if operation == "/" and b == 0:
