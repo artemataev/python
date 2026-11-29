@@ -1,4 +1,3 @@
-"""Завдання 2. Надійне введення оцінки."""
 
 import sys
 
@@ -7,7 +6,7 @@ MAX_GRADE = 12
 
 
 def parse_grade(raw_value: str) -> int:
-    """Перевіряє оцінку; у разі помилки самостійно викликає ValueError."""
+    
     try:
         grade = int(raw_value)
     except ValueError:
@@ -22,7 +21,7 @@ def parse_grade(raw_value: str) -> int:
 
 
 def input_grade() -> int:
-    """Повторює введення, доки не отримає коректну оцінку."""
+    
     while True:
         raw_value = input("Оцінка: ").strip()
         try:
