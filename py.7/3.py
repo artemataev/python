@@ -1,4 +1,3 @@
-"""Завдання 3. Відбір і сортування результатів студентів."""
 
 import sys
 from pathlib import Path
@@ -10,7 +9,7 @@ MIN_GRADE = 80
 
 
 def read_students(path: Path) -> list[tuple[str, int]]:
-    """Читає записи «Прізвище Ім'я;Бал» з файлу UTF-8."""
+
     students: list[tuple[str, int]] = []
 
     for line_number, raw_line in enumerate(
@@ -46,13 +45,13 @@ def read_students(path: Path) -> list[tuple[str, int]]:
 def select_and_sort(
     students: list[tuple[str, int]], min_grade: int = MIN_GRADE
 ) -> list[tuple[str, int]]:
-    """Залишає студентів з балом більше min_grade та сортує за спадінням бала."""
+    
     selected = [student for student in students if student[1] > min_grade]
     return sorted(selected, key=lambda student: student[1], reverse=True)
 
 
 def write_result(path: Path, students: list[tuple[str, int]]) -> None:
-    """Записує результат у UTF-8, по одному студенту в рядку."""
+  
     content = "".join(f"{name};{score}\n" for name, score in students)
     path.write_text(content, encoding="utf-8")
 
