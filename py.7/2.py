@@ -1,4 +1,4 @@
-"""Завдання 2. Пошук фрагмента у файлі text.txt без урахування регістру."""
+
 
 import sys
 from pathlib import Path
@@ -8,7 +8,7 @@ INPUT_FILE = BASE_DIR / "text.txt"
 
 
 def find_matches(lines: list[str], fragment: str) -> list[tuple[int, str]]:
-    """Повертає пари (номер рядка, текст) для всіх збігів."""
+  
     needle = fragment.casefold()
     return [
         (line_number, line)
