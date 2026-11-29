@@ -1,4 +1,4 @@
-"""Завдання 3. Безпечний пошук у списку та словнику."""
+
 
 import sys
 
@@ -12,7 +12,7 @@ GRADES = {
 
 
 def find_student(raw_index: str) -> str:
-    """Шукає учня за індексом списку."""
+    
     try:
         index = int(raw_index)
     except ValueError:
@@ -25,7 +25,7 @@ def find_student(raw_index: str) -> str:
 
 
 def find_grade(subject: str) -> int:
-    """Шукає оцінку за назвою предмета."""
+    
     try:
         return GRADES[subject]
     except KeyError:
