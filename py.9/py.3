@@ -1,0 +1,46 @@
+class Student:
+    def __init__(self, name):
+        self.name = name
+        self.grades = []
+
+    def add_grade(self, grade):
+        if 1 <= grade <= 12:
+            self.grades.append(grade)
+
+    def average(self):
+        if not self.grades:
+            return 0
+        return sum(self.grades) / len(self.grades)
+
+
+students = [
+    Student("Anna"),
+    Student("Ivan"),
+    Student("Olha"),
+    Student("Petro"),
+    Student("Maria"),
+]
+
+marks = [
+    [10, 11, 11],
+    [9, 10, 9, 10],
+    [12, 11, 11],
+    [8, 9, 10],
+    [11, 12, 11],
+]
+
+for student, grades in zip(students, marks):
+    for grade in grades:
+        student.add_grade(grade)
+
+for student in students:
+    print(f"{student.name} — {student.average():.2f}")
+
+best = 0
+for student in students:
+    if student.average() > best:
+        best = student.average()
+
+for student in students:
+    if student.average() == best:
+        print(f"Найкращий результат: {student.name} — {student.average():.2f}")

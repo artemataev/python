@@ -1,0 +1,39 @@
+class BankAccount:
+    def __init__(self, owner, balance):
+        self.owner = owner
+        self.balance = balance
+
+    def deposit(self, amount):
+        if amount <= 0:
+            print("Помилка: сума поповнення повинна бути більшою за 0")
+            return
+        self.balance += amount
+
+    def withdraw(self, amount):
+        if amount <= 0:
+            print("Помилка: сума списання повинна бути більшою за 0")
+            return
+        if amount > self.balance:
+            print(f"Помилка: недостатньо коштів для -{amount}")
+            return
+        self.balance -= amount
+
+    def info(self):
+        print(f"{self.owner}: баланс {self.balance}")
+
+
+ivan = BankAccount("Ivan", 1000)
+olha = BankAccount("Olha", 700)
+
+ivan.deposit(500)
+ivan.withdraw(300)
+ivan.withdraw(2000)
+ivan.deposit(-100)
+
+olha.withdraw(200)
+olha.deposit(100)
+olha.withdraw(1000)
+olha.deposit(0)
+
+ivan.info()
+olha.info()
